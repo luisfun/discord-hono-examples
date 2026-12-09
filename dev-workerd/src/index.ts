@@ -1,7 +1,28 @@
+import {
+  $channels$_$messages,
+  type GatewayContext,
+  GatewayDO,
+} from 'discord-hono'
 import * as alpha from './alpha'
 import * as handlers from './handlers'
 import { factory } from './init'
-//import { GatewayDO } from 'discord-hono'
+
+export class DiscordGateway extends GatewayDO {
+  async on(c: GatewayContext) {
+    switch (c.gateway.t) {
+      case 'MESSAGE_CREATE':
+        if (c.gateway.d.author.bot) return
+        console.log('Message created:', c.gateway.d)
+        await c.rest(
+          'POST',
+          $channels$_$messages,
+          [c.gateway.d.channel_id],
+          `> ${c.gateway.d.content}\nHello!`,
+        )
+        break
+    }
+  }
+}
 
 export default factory
   .discord()
