@@ -12,17 +12,14 @@
   },
   "upload_source_maps": true,
   "durable_objects": {
-    "bindings": [
-      { "name": "DISCORD_GATEWAY", "class_name": "DiscordGateway" }
-    ]
+    "bindings": [{ "name": "DISCORD_GATEWAY", "class_name": "DiscordGateway" }]
   },
   "exports": {
     "DiscordGateway": {
       "type": "durable-object",
       "storage": "sqlite"
     }
-  },
-  "vars": {  "DISCORD_GATEWAY_INTENTS": "33281" }
+  }
   /**
    * Smart Placement
    * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
